@@ -2,6 +2,7 @@
 // Páginas por sector: /software-para-peluquerias, /software-para-centros-de-estetica, …
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import DemoCta from '../components/DemoCta.astro';
 import Button from '../components/Button.astro';
 import Photo from '../components/Photo.astro';
 import Shot from '../components/Shot.astro';
@@ -31,7 +32,7 @@ const ld = [{
 ---
 <Base title={s.title} description={s.description} jsonld={ld}>
   <PageHero eyebrow={s.eyebrow} title={s.h1} lead={s.lead}>
-    <Fragment slot="actions"><Button href={cta.start.href} size="lg" arrow>{cta.start.label}</Button><Button href={cta.demo.href} variant="ghost" size="lg">{cta.demo.label}</Button></Fragment>
+    <Fragment slot="actions"><DemoCta pos="sector" /></Fragment>
     <div class="sh-photos">
       <Photo id={s.photos[0]} class="sh-p1" eager sizes="(min-width: 900px) 26vw, 60vw" />
       <Photo id={s.photos[1]} class="sh-p2" sizes="(min-width: 900px) 18vw, 40vw" caption={false} />
@@ -75,7 +76,7 @@ const ld = [{
         <ul class="tags mt-3 reveal" role="list">{s.services.map((t) => <li>{t}</li>)}</ul>
       </div>
       <div class="price reveal">
-        <p class="eyebrow">Un único plan</p>
+        <p class="eyebrow">Plan mensual</p>
         <p class="price__n">{pricing.amount} € <small>{pricing.tax} {pricing.period}</small></p>
         <ul class="ring-list mt-2">
           <li>Todas las funcionalidades</li>

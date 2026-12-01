@@ -1,0 +1,25 @@
+---
+// Botón principal «Reserva tu demo» + «Empieza ahora» como opción secundaria + frase de la oferta de bienvenida.
+// tone: fondo sobre el que va (dark = verde, light = crema/blanco, lime = verde lima).
+import Button from './Button.astro';
+import { cta, offer } from '../content/site';
+interface Props { tone?: 'dark' | 'light' | 'lime'; pos: string; start?: boolean; block?: boolean; class?: string }
+const { tone = 'dark', pos, start = true, block = false, class: cls } = Astro.props;
+const main = tone === 'dark' ? 'gold' : tone === 'lime' ? 'dark' : 'green';
+const second = tone === 'dark' ? 'ghost' : 'ghost-dark';
+const bl = block ? 'btn--block-sm' : undefined;
+---
+<div class:list={['dcta', `dcta--${tone}`, cls]}>
+  <div class="dcta__btns">
+    <Button href={cta.demo.href} variant={main} size="lg" arrow cta="demo" pos={pos} class={bl}>{cta.demo.label}</Button>
+    {start && <Button href={cta.start.href} variant={second} size="lg" cta="start" pos={pos} class={bl}>{cta.start.label}</Button>}
+  </div>
+  <p class="dcta__offer">{offer.welcome}</p>
+</div>
+<style>
+  .dcta { display: grid; gap: .7rem; justify-items: start; }
+  .dcta__btns { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+  .dcta__offer { font-size: .88rem; line-height: 1.4; opacity: .85; max-width: 34em; }
+  .dcta--dark .dcta__offer { color: var(--on-dark); opacity: 1; }
+  @media (max-width: 480px) { .dcta__btns { width: 100%; } }
+</style>

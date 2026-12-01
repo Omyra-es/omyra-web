@@ -1,0 +1,71 @@
+---
+// Página para los anuncios de Meta y TikTok. Fuera del menú y del sitemap, con noindex.
+// Una sola acción: reservar la demo en el calendario. Sin menú ni enlaces de salida (solo los legales, al pie).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { calendly, offer, legal } from '../content/site';
+import { pricing } from '../content/pricing';
+const cal = calendly.url!;
+const calSrc = `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&embed_domain=omyra.es&primary_color=0f3d2e&hide_event_type_details=1`; // sin la ficha del evento: los días se ven antes
+const points = ['Agenda y reservas online', 'Profesionales ilimitados sin coste adicional', 'Facturación con VERI*FACTU'];
+---
+<Base title="Reserva tu demo de Omyra · 30 minutos" description="Te enseñamos en 30 minutos cómo Omyra resuelve las citas que no vienen, los WhatsApp a todas horas y la facturación con VERI*FACTU." noindex bare>
+  <div class="dm bg-green is-dark">
+    <header class="wrap dm__top"><Logo width={104} /></header>
+    <main id="contenido" class="wrap dm__in">
+      <div class="dm__txt">
+        <p class="eyebrow dm__eb">Demo de 30 minutos</p>
+        <h1 class="dm__h balance">Citas que no vienen, WhatsApp a todas horas y Hacienda con VERI*FACTU. <span class="gold">Te enseñamos cómo lo resuelve Omyra en 30&nbsp;minutos.</span></h1>
+        <ul class="dm__pts" role="list">{points.map((p) => <li>{p}</li>)}</ul>
+        <p class="dm__price"><b>{pricing.amount} € {pricing.tax} {pricing.period}</b>, todo incluido.</p>
+      </div>
+      <div class="dm__cal">
+        <p class="dm__offer">{offer.welcome}</p>
+        <div class="calbox">
+          <iframe src={calSrc} title="Calendario para reservar una demo de Omyra"></iframe>
+        </div>
+        <p class="dm__note">Calendario de <b>Calendly</b>, nuestra herramienta de reservas. Si reservas, Calendly recibe tus datos por cuenta de Omyra para gestionar la cita. Más información en la <a href="/privacidad">política de privacidad</a>. ¿No se ve? <a href={cal} target="_blank" rel="noopener">Ábrelo en calendly.com ↗</a></p>
+      </div>
+    </main>
+    <footer class="wrap dm__foot">
+      <ul role="list">{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}<li data-ck-only><a href="/cookies#configurar" data-ck="settings">Configurar cookies</a></li></ul>
+    </footer>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/calendly';
+</script>
+
+<style>
+  .dm { min-height: 100vh; min-height: 100dvh; background: radial-gradient(110% 80% at 90% 0%, var(--green-2), var(--green) 45%, var(--deep)); color: var(--cream-l); }
+  .dm__top { padding-block: 18px 6px; }
+  .dm__in { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 3rem; }
+  .dm__txt { display: grid; gap: 1.4rem; position: sticky; top: 2rem; }
+  .dm__h { font-size: clamp(1.9rem, 1rem + 2.6vw, 3.3rem); line-height: 1.04; letter-spacing: -.04em; font-weight: 600; }
+  .dm__pts { list-style: none; display: grid; gap: .7rem; }
+  .dm__pts li { display: flex; gap: .8rem; align-items: center; font-size: 1.12rem; font-weight: 600; }
+  .dm__pts li::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 8px; rotate: -6deg; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a2b20' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .dm__price { font-size: 1.15rem; color: var(--on-dark); }
+  .dm__price b { color: var(--lime); font-weight: 600; }
+  .dm__offer { font-size: .9rem; margin-bottom: .7rem; }
+  .calbox { background: #fff; color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shadow); overflow: hidden; }
+  .calbox iframe { display: block; width: 100%; height: 1000px; border: 0; transition: height .3s; }
+  .dm__note { font-size: .8rem; line-height: 1.5; color: var(--on-dark); margin-top: .8rem; }
+  .dm__note a { color: var(--cream-l); }
+  .dm__foot { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line-dark); font-size: .82rem; color: var(--on-dark); }
+  .dm__foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  .dm__foot a { color: inherit; }
+  @media (max-width: 900px) {
+    /* Móvil: titular corto y el calendario enseguida; lo que incluye, el precio y la oferta, debajo del titular sin empujar el calendario */
+    .dm__in { grid-template-columns: 1fr; gap: 1rem; padding-top: .6rem; }
+    .dm__txt { display: contents; }
+    .dm__eb { display: none; }
+    .dm__h { font-size: 1.32rem; line-height: 1.15; letter-spacing: -.025em; }
+    .dm__cal { order: 1; }
+    .dm__pts, .dm__price { order: 2; }
+    .dm__pts li { font-size: 1rem; }
+    .calbox iframe { height: 1100px; }
+    .dm__offer { font-size: .85rem; margin-bottom: .5rem; }
+  }
+</style>

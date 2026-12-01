@@ -76,9 +76,11 @@ function loadPixels() {
 
 // ---- Eventos: mismo nombre lógico para los dos proveedores ----
 // Nombres de Meta → TikTok. Los que no están aquí se envían como evento propio con el mismo nombre.
+// LeadDemo (formulario de /contacto) y LeadCalendly (reserva en el calendario) van a Meta como Lead.
 const META_STD = new Set(['ViewContent', 'Lead', 'InitiateCheckout', 'Purchase', 'CompleteRegistration']);
+const META_AS_LEAD = new Set(['LeadDemo', 'LeadCalendly']);
 const TO_TIKTOK: Record<string, string | null> = {
-  ViewContent: 'ViewContent', Lead: 'SubmitForm', LeadDemo: 'Contact', InitiateCheckout: 'InitiateCheckout',
+  ViewContent: 'ViewContent', Lead: 'SubmitForm', LeadDemo: 'Contact', LeadCalendly: 'Lead', InitiateCheckout: 'InitiateCheckout',
   Purchase: 'CompletePayment', CompleteRegistration: null, UsoCalculadora: 'UsoCalculadora',
 };
 
@@ -90,7 +92,7 @@ function send(ev: Ev) {
   const p = Object.fromEntries(Object.entries(ev.params || {}).filter(([, v]) => v !== undefined && v !== ''));
   const product = WITH_PRODUCT.has(ev.name);
   if (ids.meta && window.fbq) {
-    const name = ev.name === 'LeadDemo' ? 'Lead' : ev.name;
+    const name = META_AS_LEAD.has(ev.name) ? 'Lead' : ev.name;
     const opts = ev.id ? { eventID: ev.id } : undefined;
     const mp = product ? { ...p, content_ids: [PRODUCT_ID], content_type: 'product' } : p;
     if (META_STD.has(name)) window.fbq('track', name, mp, opts); else window.fbq('trackCustom', name, mp, opts);

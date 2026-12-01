@@ -4,7 +4,7 @@ export type Faq = { q: string; a: string };
 
 export const faq: Record<string, Faq> = {
   negocios: { q: '¿Para qué negocios es Omyra?', a: 'Para negocios que trabajan con citas: centros de estética, peluquerías, spas y centros de bienestar, fisioterapia, masajes, estudios de tatuaje, cuidado de mascotas y otros servicios con cita previa. Te enseñamos en la demo cómo encaja con tu forma de trabajar.' },
-  precio: { q: '¿Cuánto cuesta?', a: `${pricing.full}. Un único plan con todas las funcionalidades, profesionales ilimitados y sin permanencia.` },
+  precio: { q: '¿Cuánto cuesta?', a: `${pricing.full} con el plan mensual, sin permanencia, o ${pricing.annual.amount} € ${pricing.tax} ${pricing.annual.period} con el plan anual (${pricing.annual.saving}). Los dos incluyen todas las funcionalidades y profesionales ilimitados.` },
   marketplace: { q: '¿Omyra es un marketplace?', a: 'No. Omyra no es un directorio donde los clientes comparan negocios. Cada negocio tiene su propia página de reservas, con su logo, sus colores y sus servicios, y la comparte en sus canales: Instagram, WhatsApp, Google o su web.' },
   comisiones: { q: '¿Cobráis comisión por reserva o por pago?', a: 'No. Omyra no cobra comisiones por reserva ni por pago. Si activas Stripe, Stripe aplica sus propias tarifas por cada cobro con tarjeta.' },
   movil: { q: '¿Funciona en el móvil?', a: 'Sí. Desde el móvil consultas tu agenda, revisas tus clientes y recibes avisos de nuevas reservas. Funciona desde el navegador y puedes añadirla a la pantalla de inicio. La configuración completa del negocio se hace desde un ordenador.' },
@@ -19,7 +19,7 @@ export const faq: Record<string, Faq> = {
   documentos: { q: '¿Puedo pedir que firmen consentimientos?', a: 'Sí. Puedes asociar documentos a servicios o a clientes, indicar si requieren firma y su caducidad, y Omyra puede solicitar la firma por enlace en los correos de la cita. Conserva el histórico de versiones.' },
   informes: { q: '¿Qué informes tiene Omyra?', a: 'Un informe diario con las citas, los cobros por método de pago, el valor de los servicios realizados, las sesiones de bono y los clientes nuevos, además de los indicadores del día en el dashboard y resúmenes por correo si los activas: uno diario cada mañana y otro semanal los lunes.' },
   permanencia: { q: '¿Hay permanencia?', a: 'No. Es una suscripción mensual sin permanencia y sin coste de implementación.' },
-  demo: { q: '¿Cómo es la demo?', a: 'Una videollamada en la que te enseñamos Omyra con un negocio de ejemplo y resolvemos tus dudas sobre tu caso. Escríbenos o llámanos y la organizamos.' },
+  demo: { q: '¿Cómo es la demo?', a: 'Una videollamada en la que te enseñamos Omyra con un negocio de ejemplo y resolvemos tus dudas sobre tu caso. Dura 30 minutos y la reservas tú mismo en nuestro calendario, en la página de contacto. Si lo prefieres, escríbenos o llámanos y la organizamos.' },
 };
 
 export const pick = (...keys: (keyof typeof faq)[]) => keys.map((k) => faq[k]);

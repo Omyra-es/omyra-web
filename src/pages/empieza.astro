@@ -1,7 +1,7 @@
 ---
 // Alta online. Contrato con la app: docs/alta-autonoma/ALTA-ONLINE.md (la web no cobra ni crea cuentas).
 import Base from '../layouts/Base.astro';
-import { site, cta, signup, internalSignup, hubspot, hubspotSignup } from '../content/site';
+import { offer, site, cta, signup, internalSignup, hubspot, hubspotSignup } from '../content/site';
 import { pricing } from '../content/pricing';
 
 const eur = (n: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: pricing.currencyCode }).format(n);
@@ -140,6 +140,7 @@ const cfg = {
         <li id="dNext">Se renueva cada mes, el mismo día</li>
         <li>Sin permanencia: cancelas cuando quieras</li>
         <li>Todas las funcionalidades, profesionales ilimitados y sin comisiones de Omyra</li>
+        <li><b>{offer.migration}</b></li>
       </ul>
     </aside>
   </div>

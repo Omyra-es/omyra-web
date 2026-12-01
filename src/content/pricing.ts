@@ -22,6 +22,15 @@ export const pricing = {
     'Sin permanencia',
     'Sin paquetes ni sobrecostes de mensajes',
   ],
+  // Plan anual. Todavía no existe el cobro anual en Stripe: se pide en la demo (sin botón de pago).
+  annual: {
+    amount: '299',
+    amountNumber: 299,
+    period: 'al año',
+    monthly: '24,92', // 299 / 12
+    saving: '2 meses gratis frente al mensual', // 29,90 × 10 = 299
+    checkout: null as string | null, // enlace de pago anual cuando exista
+  },
   thirdParty:
     'Stripe, Meta (WhatsApp) o tu banco pueden aplicar sus propias condiciones y tarifas, independientes de Omyra.',
 };

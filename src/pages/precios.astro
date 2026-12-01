@@ -4,7 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import Button from '../components/Button.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { cta, site } from '../content/site';
+import { cta, site, offer } from '../content/site';
+import DemoCta from '../components/DemoCta.astro';
 import { pricing } from '../content/pricing';
 import { pick } from '../content/faq';
 const faqs = pick('precio', 'comisiones', 'profesionales', 'permanencia', 'pagos', 'whatsapp');
@@ -12,15 +13,30 @@ const notCharged = ['Comisiones por reserva', 'Comisiones por pago', 'Coste por 
 const all = ['Agenda diaria, semanal y mensual', 'Página de reservas con tu marca', 'Servicios, instrucciones y valoraciones previas', 'Equipo, turnos y ausencias', 'Clientes, historial y notas', 'Documentos y consentimientos con firma', 'Registro de cobros y pago manual', 'Integración con Stripe (se activa)', 'Bonos y códigos promocionales', 'Facturación con VERI*FACTU', 'Informe diario y resúmenes por correo', 'Avisos de nuevas reservas en el móvil', 'Asistente de WhatsApp y Google Calendar'];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title={`Precio de Omyra · ${pricing.full} · Un único plan`} description={`Un único plan con todas las funcionalidades por ${pricing.full}. Profesionales ilimitados, sin comisiones por reserva, sin coste de implementación y sin permanencia.`} jsonld={jsonld}>
-  <PageHero eyebrow="Precios" title="Un precio. <span class='gold'>Todo incluido.</span>" lead="Sin planes que comparar ni funciones que desbloquear. Una sola cuota mensual para todo tu negocio.">
+<Base title={`Precio de Omyra · ${pricing.full} · Plan mensual y anual`} description={`Todas las funcionalidades por ${pricing.full}, o ${pricing.annual.amount} € ${pricing.tax} ${pricing.annual.period} con el plan anual. Profesionales ilimitados, sin comisiones por reserva, sin coste de implementación y sin permanencia.`} jsonld={jsonld}>
+  <PageHero eyebrow="Precios" title="Un precio. <span class='gold'>Todo incluido.</span>" lead="Sin funciones que desbloquear ni extras por profesional. Todo incluido, pagues al mes o al año.">
     <div class="pcard reveal">
-      <p class="eyebrow">Plan único</p>
-      <p class="pcard__big">{pricing.amount}<sup>€</sup></p>
-      <p class="pcard__per">{pricing.tax} {pricing.period}</p>
+      <fieldset class="psw">
+        <legend class="sr-only">Elige cómo pagar</legend>
+        <input type="radio" name="plan" id="pl-m" checked /><label for="pl-m">Plan mensual</label>
+        <input type="radio" name="plan" id="pl-a" /><label for="pl-a">Plan anual <em>2 meses gratis</em></label>
+      </fieldset>
+      <div class="pl pl--m">
+        <p class="pcard__big">{pricing.amount}<sup>€</sup></p>
+        <p class="pcard__per">{pricing.tax} {pricing.period} · Sin permanencia</p>
+      </div>
+      <div class="pl pl--a">
+        <p class="pcard__big">{pricing.annual.amount}<sup>€</sup></p>
+        <p class="pcard__per">{pricing.tax} {pricing.annual.period}</p>
+        <p class="pcard__eq">Equivale a <b>{pricing.annual.monthly} € al mes</b>: {pricing.annual.saving}.</p>
+      </div>
       <ul class="ring-list">{pricing.included.slice(0, 5).map((i) => <li>{i}</li>)}</ul>
-      <Button href={cta.buy.href} variant="green" size="lg" arrow class="pcard__btn">{cta.buy.label}</Button>
-      <Button href={cta.demo.href} variant="ghost-dark" size="lg">{cta.demo.label}</Button>
+      <p class="pcard__mig">{offer.migration}</p>
+      <div class="pl pl--m"><DemoCta tone="light" pos="precios" class="pcard__btn" /></div>
+      <div class="pl pl--a">
+        <DemoCta tone="light" pos="precios-anual" start={false} class="pcard__btn" />
+        <p class="pcard__ask">{pricing.annual.checkout ? <a href={pricing.annual.checkout}>Contratar el plan anual →</a> : <>El plan anual lo activamos contigo: <b>pídelo en tu demo.</b></>}</p>
+      </div>
     </div>
   </PageHero>
 
@@ -52,7 +68,23 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   .pcard__big { font-size: clamp(5rem, 3rem + 7vw, 9rem); line-height: .85; letter-spacing: -.07em; font-weight: 600; }
   .pcard__big sup { font-size: .3em; color: var(--gold-ink); vertical-align: top; position: relative; top: .2em; }
   .pcard__per { color: var(--muted); font-size: 1.15rem; }
-  .pcard :global(.pcard__btn) { margin-top: .5rem; }
+  .pcard :global(.pcard__btn) { margin-top: .2rem; }
+  .pcard__mig { font-weight: 600; background: var(--lime); color: var(--deep); border-radius: 14px; padding: .7rem 1rem; }
+  /* Interruptor mensual / anual (sin JavaScript: radios + :has) */
+  .psw { border: 0; padding: .3rem; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; background: #E4ECE7; border-radius: 99px; }
+  .psw input { position: absolute; opacity: 0; pointer-events: none; }
+  .psw label { display: flex; align-items: center; justify-content: center; gap: .45rem; flex-wrap: wrap; text-align: center; padding: .7rem .6rem; border-radius: 99px; font-weight: 600; cursor: pointer; color: var(--green); transition: background-color .2s, color .2s; line-height: 1.15; }
+  .psw label em { font-style: normal; font-size: .72rem; font-weight: 700; background: var(--lilac); color: var(--deep); padding: .25em .6em; border-radius: 99px; white-space: nowrap; }
+  .psw input:checked + label { background: var(--green); color: var(--cream-l); }
+  .psw input:checked + label em { background: var(--lime); }
+  .psw input:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .pl { display: grid; gap: 1rem; }
+  .pl--a { display: none; }
+  .pcard:has(#pl-a:checked) .pl--a { display: grid; }
+  .pcard:has(#pl-a:checked) .pl--m { display: none; }
+  .pcard__eq { color: var(--green); }
+  .pcard__ask { color: var(--muted); font-size: .95rem; }
+  .pcard__ask a { font-weight: 600; color: var(--green); }
   .incl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
   .nope { background: var(--green); color: var(--cream-l); border-radius: var(--r-xl); padding: clamp(1.8rem, 1rem + 3vw, 3rem); --eyebrow: var(--gold); }
   .nope ul { list-style: none; display: grid; gap: .55rem; margin-top: 1.4rem; }

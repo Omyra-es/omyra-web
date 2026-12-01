@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, hubspot, calendly } from '../content/site';
+import { site, hubspot, calendly, offer } from '../content/site';
 const types = ['Centro de estética', 'Peluquería o barbería', 'Spa o centro de bienestar', 'Fisioterapia', 'Masajes', 'Estudio de tatuaje', 'Cuidado de mascotas', 'Uñas, pestañas o cejas', 'Otro negocio con citas'];
 const connected = Boolean(hubspot.portalId && hubspot.formId);
 const cal = calendly.url;
 const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&embed_domain=omyra.es&primary_color=0f3d2e` : '';
 ---
-<Base title="Solicitar una demo · Contacto | Omyra" description={`Solicita una demo de Omyra y te enseñamos cómo funciona con tu negocio. ${site.contact.email} · ${site.contact.phone} · ${site.contact.location}.`}>
+<Base title="Reserva tu demo · Contacto | Omyra" description={`Reserva una demo de 30 minutos de Omyra y te enseñamos cómo funciona con tu negocio. ${site.contact.email} · ${site.contact.phone} · ${site.contact.location}.`}>
   <section class="ct bg-green is-dark">
     <div class="wrap ct__in">
       <div class="ct__info">
@@ -27,7 +27,7 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&em
         </ul>
       </div>
 
-      <div class="box">
+      <div class="box" id="reserva">
         {cal && (
           <div class="tabs" role="tablist" aria-label="Cómo quieres pedir la demo">
             <button type="button" role="tab" id="t-cal" aria-controls="p-cal" aria-selected="true" data-tab="cal">Reservar ahora</button>
@@ -36,6 +36,7 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&em
         )}
         {cal && (
           <div class="pane" id="p-cal" role="tabpanel" aria-labelledby="t-cal" data-pane="cal">
+            <p class="caloffer">{offer.welcome}</p>
             <div class="calbox is-on" id="calbox">
               <iframe src={calSrc} title="Calendario para reservar una demo de Omyra"></iframe>
             </div>
@@ -74,13 +75,7 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&em
     document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
     document.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== t.dataset.tab));
   }));
-  // Calendly avisa de la altura de su contenido: el calendario se ajusta para que no quede cortado.
-  window.addEventListener('message', (e) => {
-    if (!/^https:\/\/([a-z0-9-]+\.)*calendly\.com$/.test(e.origin) || e.data?.event !== 'calendly.page_height') return;
-    const h = parseInt(e.data.payload?.height, 10);
-    const f = document.querySelector<HTMLIFrameElement>('#calbox iframe');
-    if (f && h > 300) f.style.height = `${h + 10}px`;
-  });
+  import '../scripts/calendly';
 
   const form = document.getElementById('demo-form') as HTMLFormElement;
   const status = document.getElementById('f-status')!;
@@ -127,12 +122,13 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&em
 </script>
 
 <style>
-  .box { display: grid; gap: 1rem; }
+  .box { display: grid; gap: 1rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
   .tabs { display: inline-flex; justify-self: start; background: rgb(247 245 241 / .1); border-radius: 99px; padding: .3rem; gap: .3rem; }
   .tabs button { border: 0; cursor: pointer; font-weight: 600; font-size: .98rem; padding: .7rem 1.2rem; border-radius: 99px; background: none; color: var(--cream-l); transition: background-color .2s; }
   .tabs button[aria-selected='true'] { background: var(--lime); color: var(--deep); }
   .calbox { background: var(--cream-l); color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shadow); overflow: hidden; }
   .calbox.is-on { background: #fff; }
+  .caloffer { font-size: .92rem; color: var(--cream-l); margin-bottom: .8rem; }
   .calnote { font-size: .8rem; line-height: 1.5; color: var(--on-dark); }
   .calnote a { color: var(--cream-l); }
   .calbox :global(iframe) { display: block; width: 100%; height: 1000px; border: 0; transition: height .3s; }

@@ -25,7 +25,8 @@ import fServ from '../assets/frag/servicios-columnas.jpg';
 import fServDet from '../assets/frag/servicio-detalles.jpg';
 import fWa from '../assets/frag/whatsapp-atencion.jpg';
 
-import { cta, site } from '../content/site';
+import { cta, site, offer } from '../content/site';
+import DemoCta from '../components/DemoCta.astro';
 import { pricing } from '../content/pricing';
 import { sectors } from '../content/sectors';
 import { sectorPages } from "../content/sector-pages";
@@ -77,10 +78,7 @@ const problems = [
       <div class="hero__text">
         <p class="eyebrow hero__eb">Para negocios que trabajan con citas</p>
         <p class="lead hero__lead">Organiza tu agenda, gestiona tus servicios y deja que tus clientes reserven online. Todo tu negocio, más organizado.</p>
-        <div class="hero__ctas">
-          <Button href={cta.start.href} size="lg" arrow class="btn--block-sm">{cta.start.label}</Button>
-          <Button href={cta.demo.href} variant="ghost" size="lg" class="btn--block-sm">{cta.demo.label}</Button>
-        </div>
+        <DemoCta pos="portada" block />
         <ul class="hero__trust" role="list">
           <li><b>{pricing.amount} €</b> {pricing.tax} {pricing.period}</li><li>Sin permanencia</li><li>Sin comisiones por reserva</li><li>Profesionales ilimitados sin coste adicional</li>
         </ul>
@@ -461,11 +459,13 @@ const problems = [
   <!-- 14 · PRECIO -->
   <section class="sec bg-green is-dark price" id="precio">
     <div class="wrap">
-      <p class="eyebrow reveal">Un único plan · {pricing.tax} {pricing.period}</p>
+      <p class="eyebrow reveal">Plan mensual · {pricing.tax} {pricing.period}</p>
       <p class="price__big reveal" aria-label={`${pricing.amount} euros ${pricing.tax} ${pricing.period}`}>{pricing.amount}<sup>€</sup></p>
       <ul class="price__chips" role="list">{pricing.included.map((i, k) => <li class="reveal" style={`--d:${k * 0.04}s`}>{i}</li>)}</ul>
       <p class="price__note">{pricing.thirdParty}</p>
-      <div class="price__ctas mt-3"><Button href={cta.buy.href} size="lg" arrow>{cta.buy.label}</Button><Button href={cta.demo.href} variant="ghost" size="lg">{cta.demo.label}</Button><a href="/precios" class="price__more">Ver todos los detalles →</a></div>
+      <p class="price__extra">{offer.migration}</p>
+      <p class="price__extra">También anual: <b>{pricing.annual.amount} € {pricing.tax} {pricing.annual.period}</b>, {pricing.annual.saving}. <a href={cta.demo.href} data-cta="demo" data-cta-pos="portada-anual">Pídelo en tu demo</a>.</p>
+      <div class="price__ctas mt-3"><DemoCta pos="portada-precio" /><a href="/precios" class="price__more">Ver todos los detalles →</a></div>
     </div>
   </section>
 
@@ -666,6 +666,10 @@ const problems = [
   .price__note { font-size: .9rem; color: var(--on-dark); margin-top: 1.5rem; max-width: 46em; }
   .price__ctas { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
   .price__more { color: var(--lime); font-weight: 600; }
+  .price__extra { color: var(--cream-l); margin-top: .8rem; max-width: 46em; }
+  .price__extra a { color: var(--lime); font-weight: 600; }
+  .price__ctas { align-items: flex-start; }
+  .price__more { margin-top: 1rem; }
 
   /* FAQ */
   .faqs { align-items: start; }

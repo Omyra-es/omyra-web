@@ -1,8 +1,9 @@
 ---
-interface Props { href: string; variant?: 'gold' | 'cream' | 'green' | 'ghost' | 'ghost-dark' | 'dark'; size?: 'md' | 'lg'; arrow?: boolean; class?: string }
-const { href, variant = 'gold', size = 'md', arrow = false, class: cls } = Astro.props;
+// cta: 'demo' o 'start' para medir qué camino elige cada visita (ver scripts/cta.ts); pos: dónde está el botón.
+interface Props { href: string; variant?: 'gold' | 'cream' | 'green' | 'ghost' | 'ghost-dark' | 'dark'; size?: 'md' | 'lg'; arrow?: boolean; class?: string; cta?: 'demo' | 'start'; pos?: string }
+const { href, variant = 'gold', size = 'md', arrow = false, class: cls, cta, pos } = Astro.props;
 ---
-<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]}>
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]} data-cta={cta} data-cta-pos={cta ? pos : undefined}>
   <span><slot /></span>{arrow && <span class="btn__arr" aria-hidden="true">→</span>}
 </a>
 <style>

@@ -1,6 +1,6 @@
 ---
-import Button from './Button.astro';
-import { cta, site } from '../content/site';
+import DemoCta from './DemoCta.astro';
+import { site } from '../content/site';
 interface Props { title?: string }
 const { title } = Astro.props;
 const feed = [
@@ -17,11 +17,8 @@ const feed = [
   <div class="wrap fcta__in">
     <p class="eyebrow reveal">Hablemos de tu negocio</p>
     <h2 class="fcta__h reveal">{title ? <Fragment set:html={title} /> : <>Tú trabajas.<br />Tus clientes<br />reservan.</>}</h2>
-    <p class="fcta__lead reveal">Te enseñamos Omyra en una demo y vemos juntos cómo encaja con tu forma de trabajar. Escríbenos, llámanos al <a href={site.contact.phoneHref}>{site.contact.phone}</a> o envíanos un WhatsApp.</p>
-    <div class="fcta__ctas reveal">
-      <Button href={cta.start.href} variant="dark" size="lg" arrow>{cta.start.label}</Button>
-      <Button href={cta.demo.href} variant="ghost-dark" size="lg">{cta.demo.label}</Button>
-    </div>
+    <p class="fcta__lead reveal">Te enseñamos Omyra en una demo de 30 minutos y vemos juntos cómo encaja con tu forma de trabajar. Escríbenos, llámanos al <a href={site.contact.phoneHref}>{site.contact.phone}</a> o envíanos un WhatsApp.</p>
+    <DemoCta tone="lime" pos="cierre" class="fcta__ctas reveal" />
     <div class="feed" aria-hidden="true">
       {feed.map((f, i) => (
         <div class="feed__n" style={`--i:${i}`}>

@@ -13,7 +13,7 @@ const onStart = [cta.start.href, '/gracias'].includes(Astro.url.pathname.replace
         <Logo width={140} />
         <p class="ftr__claim">Tú trabajas.<br /><span class="gold">Tus clientes reservan.</span></p>
         <p class="ftr__sign">Hecho con cuidado para negocios que cuidan.</p>
-        {!onStart && <p><a href={cta.start.href} class="ftr__start">{cta.start.label} <span aria-hidden="true">→</span></a></p>}
+        <p><a href={cta.demo.href} class="ftr__start" data-cta="demo" data-cta-pos="pie">{cta.demo.label} <span aria-hidden="true">→</span></a></p>
       </div>
       <nav aria-label="Pie de página" class="ftr__cols">
         <div><p class="eyebrow">Omyra</p><ul role="list">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></div>
@@ -24,7 +24,7 @@ const onStart = [cta.start.href, '/gracias'].includes(Astro.url.pathname.replace
           <li><a href={site.contact.phoneHref}>{site.contact.phone}</a></li>
           <li><a href={site.contact.whatsappHref}>WhatsApp</a></li>
           <li>{site.contact.location}</li>
-          <li><a href={cta.demo.href}>{cta.demo.label} →</a></li>
+          {!onStart && <li><a href={cta.start.href} data-cta="start" data-cta-pos="pie">{cta.start.label} →</a></li>}
         </ul></div>
       </nav>
     </div>

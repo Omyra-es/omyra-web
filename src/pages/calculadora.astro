@@ -3,6 +3,7 @@
 // sin servidor, sin registro, sin cookies ni scripts de seguimiento.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import DemoCta from '../components/DemoCta.astro';
 import Button from '../components/Button.astro';
 import Shot from '../components/Shot.astro';
 import agendaShot from '../assets/producto/agenda-dia-v2.jpg';
@@ -349,7 +350,7 @@ const v = (k: string) => String((DEFAULTS as Record<string, unknown>)[k]).replac
           <li><b>Compártela con tu enlace de reservas.</b> Tus clientas reservan solas desde Instagram, WhatsApp o Google y solo ven los huecos que tú habilitas.</li>
           <li><b>Omyra hace el resto.</b> Confirmación y recordatorio por correo para tu clienta, aviso en el móvil para ti y la cita directa en tu agenda.</li>
         </ol>
-        <div class="close__ctas mt-3"><Button href={cta.start.href} size="lg" arrow>{cta.start.label}</Button><Button href={cta.demo.href} variant="ghost" size="lg">{cta.demo.label}</Button></div>
+        <DemoCta pos="calculadora" class="mt-3" />
         <p class="close__price">{pricing.full} · sin permanencia</p>
         <p class="close__sign">Tu clienta. Tu marca. Tu reserva.</p>
       </div>

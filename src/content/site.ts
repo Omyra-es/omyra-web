@@ -27,8 +27,15 @@ export const nav = [
 export const cta = {
   start: { label: 'Empieza ahora', short: 'Empieza', href: '/empieza' },
   buy: { label: 'Contratar Omyra', href: '/empieza' },
-  demo: { label: 'Solicitar una demo', href: '/contacto' },
+  // Botón principal de toda la web: lleva al calendario de Calendly de /contacto (demo de 30 minutos).
+  demo: { label: 'Reserva tu demo', short: 'Reserva demo', href: '/contacto#reserva' },
   discover: { label: 'Descubrir Omyra', href: '/funcionalidades' },
+};
+
+// Frases que acompañan a los botones. Nunca poner qué oferta es, importes, meses ni descuentos, ni hablar de prueba gratis.
+export const offer = {
+  welcome: 'Si contratas después de la demo, tienes una oferta de bienvenida.',
+  migration: 'Te acompañamos en el alta para que tengas tu enlace de reservas listo y empieces a recibir citas cuanto antes.',
 };
 
 export const legal = [
