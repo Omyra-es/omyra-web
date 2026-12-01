@@ -10,10 +10,10 @@ const total = eur(Math.round((pricing.amountNumber + vat) * 100) / 100);
 const ivaPct = Math.round(pricing.taxRate * 100);
 const s = site.contact.supportEmail;
 const mail = `mailto:${s}`;
-// Cláusula 19 (periodo de prueba): oculta hasta la revisión legal.
-const TRIAL_CLAUSE = false;
+// Cláusula 19 (periodo de prueba): publicada el 02/12/2026.
+const TRIAL_CLAUSE = true;
 ---
-<Legal title="Condiciones de contratación" description="Condiciones generales de contratación de Omyra para negocios y profesionales: objeto, precio, renovación, cancelación, impago, exportación de datos y responsabilidad." updated="19 de noviembre de 2026" noindex>
+<Legal title="Condiciones de contratación" description="Condiciones generales de contratación de Omyra para negocios y profesionales: objeto, precio, renovación, cancelación, impago, exportación de datos y responsabilidad." updated="2 de diciembre de 2026" noindex>
   <p>Condiciones generales de contratación SaaS B2B de Omyra. Versión {signup.termsVersion} (modelo V2.2.1). Son comunes a todos los negocios y no requieren cumplimentación individual ni firma manuscrita. Puedes guardarlas o imprimirlas desde esta página.</p>
 
   <h2>1. Partes y datos de la contratación</h2>
@@ -99,8 +99,7 @@ const TRIAL_CLAUSE = false;
   <p>Las comunicaciones contractuales se dirigirán a los contactos facilitados en la contratación. El cambio de dirección deberá notificarse y comprobarse. La información comercial opcional se gestionará separadamente. Una modificación material del contrato no se considerará aceptada por el simple silencio cuando requiera consentimiento. Omyra recibe comunicaciones contractuales en <a href={mail}>{s}</a>; las consultas generales se dirigen a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
   <p>Se aplica el Derecho español, sin perjuicio de normas imperativas de la Unión Europea. Las partes intentarán resolver las incidencias por <a href={mail}>{s}</a>, sin impedir medidas urgentes ni el ejercicio de acciones. Conocerán de los litigios los juzgados y tribunales competentes conforme a las reglas legales aplicables.</p>
 
-  {/* PENDIENTE DE REVISIÓN LEGAL (cláusula 19, añadida el 01/12/2026). No enlazar desde páginas de venta.
-      No se muestra en la web hasta que legal la apruebe y se ponga TRIAL_CLAUSE = true. */}
+  {/* Cláusula 19, publicada el 02/12/2026. No enlazar desde páginas de venta. */}
   {TRIAL_CLAUSE && <>
   <h2 id="periodo-de-prueba">19. Periodo de prueba tras una demostración</h2>
   <p>Omyra puede ofrecer, a su criterio y después de una demostración del servicio, un periodo de prueba gratuito de siete días naturales. No constituye una oferta general ni un derecho del Negocio, y Omyra puede decidir en cada caso si lo ofrece.</p>
