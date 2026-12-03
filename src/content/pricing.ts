@@ -22,14 +22,15 @@ export const pricing = {
     'Sin permanencia',
     'Sin paquetes ni sobrecostes de mensajes',
   ],
-  // Plan anual. Todavía no existe el cobro anual en Stripe: se pide en la demo (sin botón de pago).
+  // Plan anual. En Stripe es un upsell del precio mensual: en la página de pago del alta (/empieza) aparece el
+  // interruptor «facturación anual». Mismo importe en los tres entornos de Stripe (live, prueba y DEMO).
   annual: {
     amount: '299',
     amountNumber: 299,
     period: 'al año',
     monthly: '24,92', // 299 / 12
     saving: '2 meses gratis frente al mensual', // 29,90 × 10 = 299
-    checkout: null as string | null, // enlace de pago anual cuando exista
+    checkout: '/empieza' as string | null, // alta online: el plan anual se elige en la página de pago de Stripe
   },
   thirdParty:
     'Stripe, Meta (WhatsApp) o tu banco pueden aplicar sus propias condiciones y tarifas, independientes de Omyra.',

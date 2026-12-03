@@ -464,7 +464,7 @@ const problems = [
       <ul class="price__chips" role="list">{pricing.included.map((i, k) => <li class="reveal" style={`--d:${k * 0.04}s`}>{i}</li>)}</ul>
       <p class="price__note">{pricing.thirdParty}</p>
       <p class="price__extra">{offer.migration}</p>
-      <p class="price__extra">También anual: <b>{pricing.annual.amount} € {pricing.tax} {pricing.annual.period}</b>, {pricing.annual.saving}. <a href={cta.demo.href} data-cta="demo" data-cta-pos="portada-anual">Pídelo en tu demo</a>.</p>
+      <p class="price__extra">También anual: <b>{pricing.annual.amount} € {pricing.tax} {pricing.annual.period}</b>, {pricing.annual.saving}. <a href={pricing.annual.checkout ?? cta.start.href} data-cta="start" data-cta-pos="portada-anual">Elígelo al contratar</a>.</p>
       <div class="price__ctas mt-3"><DemoCta pos="portada-precio" /><a href="/precios" class="price__more">Ver todos los detalles →</a></div>
     </div>
   </section>

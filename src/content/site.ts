@@ -61,17 +61,18 @@ export const calendly = {
 };
 
 // Alta online (/empieza). Contrato con la app de Omyra: docs/alta-autonoma/ALTA-ONLINE.md.
-// Mientras endpoint sea null, el formulario funciona pero no envía nada y anuncia que el alta abre muy pronto.
+// Alta autónoma en producción: la app crea su propia sesión de Checkout y, al pagar, crea el negocio y envía el acceso.
+// En el pago, Stripe ofrece pasar al plan anual (upsell del precio mensual). Publicar solo cuando PROD tenga el alta
+// activada (SIGNUP_ENABLED=true, precio, tax rate y webhook): si no, el formulario mostrará el aviso de fallo.
 export const signup = {
-  endpoint: null as string | null, // p. ej. 'https://app.omyra.es/api/public/signup'
+  endpoint: 'https://clientes.omyra.es/api/public/signups' as string | null,
   termsVersion: '2026-11',
   plan: 'omyra-mensual',
   loginUrl: 'https://clientes.omyra.es' as string | null, // entrada a la app, para «ya existe una cuenta»
-  // Mientras no haya endpoint: enlace de pago de Stripe (Payment Link). Al pulsar «Ir al pago» se abre con el
-  // correo ya puesto. Ojo: así la cuenta NO se crea sola al pagar (ver ALTA-ONLINE.md).
-  // Prueba: 'https://buy.stripe.com/test_cNi4grgJvgNu6II8Tb2wU00' · Real: 'https://buy.stripe.com/aFafZ93WJ54M2ssb1j2wU02'
-  // (el anterior, cNi3cn8cZ9l2d76glD2wU01, está desactivado en Stripe).
-  paymentLink: 'https://buy.stripe.com/aFafZ93WJ54M2ssb1j2wU02' as string | null,
+  // Solo se usa si endpoint es null. Un Payment Link NO crea la cuenta al pagar (ver ALTA-ONLINE.md), así que queda
+  // vacío: los enlaces de pago de Stripe (prueba test_cNi4grgJvgNu6II8Tb2wU00, real aFafZ93WJ54M2ssb1j2wU02) están
+  // desactivados y no deben volver a usarse para el alta.
+  paymentLink: null as string | null,
   // Después de pagar, Stripe vuelve a omyra.es/gracias?session_id={CHECKOUT_SESSION_ID} y desde ahí se lleva al
   // cliente a su cuenta. Poner aquí la página de bienvenida de la app (p. ej. 'https://app.omyra.es/bienvenida').
   // Obligatorio antes de publicar: sin esta dirección la página de gracias no puede llevar a la cuenta.
