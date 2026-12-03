@@ -21,21 +21,25 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
         <input type="radio" name="plan" id="pl-m" checked /><label for="pl-m">Plan mensual</label>
         <input type="radio" name="plan" id="pl-a" /><label for="pl-a">Plan anual <em>2 meses gratis</em></label>
       </fieldset>
-      <div class="pl pl--m">
-        <p class="pcard__big">{pricing.amount}<sup>€</sup></p>
-        <p class="pcard__per">{pricing.tax} {pricing.period} · Sin permanencia</p>
-      </div>
-      <div class="pl pl--a">
-        <p class="pcard__big">{pricing.annual.amount}<sup>€</sup></p>
-        <p class="pcard__per">{pricing.tax} {pricing.annual.period}</p>
-        <p class="pcard__eq">Equivale a <b>{pricing.annual.monthly} € al mes</b>: {pricing.annual.saving}.</p>
+      <div class="pls">
+        <div class="pl pl--m">
+          <p class="pcard__big">{pricing.amount}<sup>€</sup></p>
+          <p class="pcard__per">{pricing.tax} {pricing.period} · Sin permanencia</p>
+        </div>
+        <div class="pl pl--a">
+          <p class="pcard__big">{pricing.annual.amount}<sup>€</sup></p>
+          <p class="pcard__per">{pricing.tax} {pricing.annual.period}</p>
+          <p class="pcard__eq">Equivale a <b>{pricing.annual.monthly} € al mes</b>: {pricing.annual.saving}.</p>
+        </div>
       </div>
       <ul class="ring-list">{pricing.included.slice(0, 5).map((i) => <li>{i}</li>)}</ul>
       <p class="pcard__mig">{offer.migration}</p>
-      <div class="pl pl--m"><DemoCta tone="light" pos="precios" class="pcard__btn" /></div>
-      <div class="pl pl--a">
-        <DemoCta tone="light" pos="precios-anual" start={false} class="pcard__btn" />
-        <p class="pcard__ask">{pricing.annual.checkout ? <a href={pricing.annual.checkout}>Contratar el plan anual →</a> : <>El plan anual lo activamos contigo: <b>pídelo en tu demo.</b></>}</p>
+      <div class="pls">
+        <div class="pl pl--m"><DemoCta tone="light" pos="precios" class="pcard__btn" /></div>
+        <div class="pl pl--a">
+          <DemoCta tone="light" pos="precios-anual" start={false} class="pcard__btn" />
+          <p class="pcard__ask">{pricing.annual.checkout ? <a href={pricing.annual.checkout}>Contratar el plan anual →</a> : <>El plan anual lo activamos contigo: <b>pídelo en tu demo.</b></>}</p>
+        </div>
       </div>
     </div>
   </PageHero>
@@ -78,10 +82,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   .psw input:checked + label { background: var(--green); color: var(--cream-l); }
   .psw input:checked + label em { background: var(--lime); }
   .psw input:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
+  /* Los dos planes ocupan la misma celda: la tarjeta mide siempre lo del más alto y no salta al cambiar de plan.
+     El oculto usa visibility (no display) para conservar su hueco; tampoco recibe foco ni lo leen los lectores. */
+  .pls { display: grid; }
+  .pls > .pl { grid-area: 1 / 1; align-content: start; }
   .pl { display: grid; gap: 1rem; }
-  .pl--a { display: none; }
-  .pcard:has(#pl-a:checked) .pl--a { display: grid; }
-  .pcard:has(#pl-a:checked) .pl--m { display: none; }
+  .pl--a { visibility: hidden; }
+  .pcard:has(#pl-a:checked) .pl--a { visibility: visible; }
+  .pcard:has(#pl-a:checked) .pl--m { visibility: hidden; }
   .pcard__eq { color: var(--green); }
   .pcard__ask { color: var(--muted); font-size: .95rem; }
   .pcard__ask a { font-weight: 600; color: var(--green); }
