@@ -18,7 +18,7 @@ export const faq: Record<string, Faq> = {
   calendar: { q: '¿Se conecta con Google Calendar?', a: 'Sí. Cada profesional puede conectar su Google Calendar para ver allí sus citas de Omyra. La sincronización va de Omyra a Google: los eventos que crees en Google no se importan a Omyra.' },
   documentos: { q: '¿Puedo pedir que firmen consentimientos?', a: 'Sí. Puedes asociar documentos a servicios o a clientes, indicar si requieren firma y su caducidad, y Omyra puede solicitar la firma por enlace en los correos de la cita. Conserva el histórico de versiones.' },
   informes: { q: '¿Qué informes tiene Omyra?', a: 'Un informe diario con las citas, los cobros por método de pago, el valor de los servicios realizados, las sesiones de bono y los clientes nuevos, además de los indicadores del día en el dashboard y resúmenes por correo si los activas: uno diario cada mañana y otro semanal los lunes.' },
-  permanencia: { q: '¿Hay permanencia?', a: 'No. Es una suscripción mensual sin permanencia y sin coste de implementación.' },
+  permanencia: { q: '¿Hay permanencia?', a: 'No. El plan mensual se cancela cuando quieras y deja de renovarse al acabar el mes. El plan anual se paga por adelantado: si lo cancelas, no se renueva, pero no se devuelve el año en curso. Ninguno tiene coste de implementación.' },
   demo: { q: '¿Cómo es la demo?', a: 'Una videollamada en la que te enseñamos Omyra con un negocio de ejemplo y resolvemos tus dudas sobre tu caso. Dura 30 minutos y la reservas tú mismo en nuestro calendario, en la página de contacto. Si lo prefieres, escríbenos o llámanos y la organizamos.' },
 };
 

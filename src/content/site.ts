@@ -66,7 +66,7 @@ export const calendly = {
 // activada (SIGNUP_ENABLED=true, precio, tax rate y webhook): si no, el formulario mostrará el aviso de fallo.
 export const signup = {
   endpoint: 'https://clientes.omyra.es/api/public/signups' as string | null,
-  termsVersion: '2026-11',
+  termsVersion: '2026-12', // 2026-12: plan anual (apartados 6 a 9)
   plan: 'omyra-mensual',
   loginUrl: 'https://clientes.omyra.es' as string | null, // entrada a la app, para «ya existe una cuenta»
   // Solo se usa si endpoint es null. Un Payment Link NO crea la cuenta al pagar (ver ALTA-ONLINE.md), así que queda
