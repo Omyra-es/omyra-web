@@ -30,6 +30,7 @@ export const pricing = {
     period: 'al año',
     monthly: '24,92', // 299 / 12
     saving: '2 meses gratis frente al mensual', // 29,90 × 10 = 299
+    badge: '2 meses gratis',
     checkout: '/empieza' as string | null, // alta online: el plan anual se elige en la página de pago de Stripe
   },
   thirdParty:
