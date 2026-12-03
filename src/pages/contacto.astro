@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CalendlyFrame from '../components/CalendlyFrame.astro';
 import { site, hubspot, calendly, offer } from '../content/site';
 const types = ['Centro de estética', 'Peluquería o barbería', 'Spa o centro de bienestar', 'Fisioterapia', 'Masajes', 'Estudio de tatuaje', 'Cuidado de mascotas', 'Uñas, pestañas o cejas', 'Otro negocio con citas'];
 const connected = Boolean(hubspot.portalId && hubspot.formId);
@@ -38,7 +39,7 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}embed_type=Inline&em
           <div class="pane" id="p-cal" role="tabpanel" aria-labelledby="t-cal" data-pane="cal">
             <p class="caloffer">{offer.welcome}</p>
             <div class="calbox is-on" id="calbox">
-              <iframe src={calSrc} title="Calendario para reservar una demo de Omyra"></iframe>
+              <CalendlyFrame src={calSrc} title="Calendario para reservar una demo de Omyra" />
             </div>
             <p class="calnote">Calendario de <b>Calendly</b>, nuestra herramienta de reservas. Si reservas, Calendly recibe tus datos por cuenta de Omyra para gestionar la cita. Más información en la <a href="/privacidad">política de privacidad</a> y la <a href="/cookies">política de cookies</a>. ¿No se ve? <a href={cal} target="_blank" rel="noopener">Ábrelo en calendly.com ↗</a></p>
           </div>
