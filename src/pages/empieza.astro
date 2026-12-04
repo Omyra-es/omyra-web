@@ -9,6 +9,8 @@ const base = pricing.amountNumber;
 const vat = Math.round(base * pricing.taxRate * 100) / 100;
 const total = Math.round((base + vat) * 100) / 100;
 const price = { base: eur(base), vat: eur(vat), total: eur(total) };
+// Plan anual: no se elige aquí (el alta envía siempre el plan mensual); Stripe ofrece pasar a anual en la página de pago.
+const annualTotal = eur(Math.round(pricing.annual.amountNumber * (1 + pricing.taxRate) * 100) / 100);
 
 const sectors = ['Estética', 'Peluquería', 'Uñas', 'Pestañas y cejas', 'Barbería', 'Fisioterapia y bienestar', 'Otro'];
 const teams = ['Solo yo', '2 a 5 personas', '6 a 10 personas', 'Más de 10'];
@@ -38,7 +40,7 @@ const cfg = {
 
   <div class="shell bg-green is-dark">
   <div class="mini">
-    <span>Omyra · <strong>{price.base}</strong> {pricing.tax} {pricing.period}</span>
+    <span><strong>{price.base}</strong> {pricing.period} o <strong>{pricing.annual.amount} {pricing.currency}</strong> {pricing.annual.period} {pricing.tax}</span>
     <button type="button" id="miniBtn" aria-expanded="false" aria-controls="sum">Ver detalle</button>
   </div>
   <div class="wrap main">
@@ -94,7 +96,7 @@ const cfg = {
         <fieldset class="card" data-step="3" hidden>
           <legend class="sr-only">Facturación</legend>
           <h2 class="card__h" tabindex="-1">Facturación</h2>
-          <p class="card__sub">Para emitir tu factura de Omyra cada mes.</p>
+          <p class="card__sub">Para emitir tus facturas de Omyra.</p>
           <div class="f2">
             <div class="field"><label for="f-taxId">NIF / CIF</label><input id="f-taxId" name="taxId" autocomplete="off" autocapitalize="characters" required /><p class="err" id="e-taxId"></p><p class="ok" id="ok-taxId" hidden>✓ NIF correcto</p></div>
             <div class="field"><label for="f-legalName">Nombre fiscal o razón social</label><input id="f-legalName" name="legalName" required /><p class="err" id="e-legalName"></p></div>
@@ -136,8 +138,13 @@ const cfg = {
           <div class="sum__tot"><span>Hoy, IVA incluido</span><span>{price.total}</span></div>
         </div>
       </div>
+      <div class="yr">
+        <div class="yr__top"><span class="yr__lbl">O paga al año</span><span class="yr__badge">{pricing.annual.badge}</span></div>
+        <p class="yr__price"><span class="yr__num">{pricing.annual.amount} {pricing.currency}</span><span class="yr__per">{pricing.tax} {pricing.annual.period}</span><span class="yr__eq">≈ {pricing.annual.monthly} {pricing.currency}/mes</span></p>
+        <p class="yr__note">{annualTotal} con IVA. Lo eliges en la página de pago, antes de pagar. <span id="dNextY">Se renueva cada año, el mismo día</span>; si cancelas, no se devuelve el año en curso.</p>
+      </div>
       <ul class="sum__list" role="list">
-        <li id="dNext">Se renueva cada mes, el mismo día</li>
+        <li id="dNext">El mensual se renueva cada mes, el mismo día</li>
         <li>Sin permanencia: cancelas cuando quieras</li>
         <li>Todas las funcionalidades, profesionales ilimitados y sin comisiones de Omyra</li>
         <li><b>{offer.migration}</b></li>
@@ -171,7 +178,8 @@ const cfg = {
   const now = new Date();
   document.getElementById('dM')!.textContent = now.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '').toUpperCase();
   document.getElementById('dD')!.textContent = String(now.getDate());
-  if (now.getDate() <= 28) document.getElementById('dNext')!.textContent = `Se renueva el día ${now.getDate()} de cada mes`;
+  if (now.getDate() <= 28) document.getElementById('dNext')!.textContent = `El mensual se renueva el día ${now.getDate()} de cada mes`;
+  if (!(now.getMonth() === 1 && now.getDate() === 29)) document.getElementById('dNextY')!.textContent = `Se renueva el ${now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })} de cada año`;
 
   // ---------- Resumen en móvil ----------
   const miniBtn = document.getElementById('miniBtn')!;
@@ -512,6 +520,15 @@ const cfg = {
   .sum__rows div { display: flex; justify-content: space-between; gap: .8rem; }
   .sum__tot { color: var(--cream-l); font-weight: 600; border-top: 1px solid var(--line-dark); padding-top: .35rem; margin-top: .15rem; }
   .sum__tot span:last-child { color: var(--lime); }
+  .yr { background: #fff; border-radius: 20px; padding: 14px 16px; display: grid; gap: .45rem; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .yr__top { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+  .yr__lbl { font: 500 .7rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .yr__badge { background: var(--lime); color: var(--deep); font-size: .78rem; font-weight: 600; border-radius: 99px; padding: .2rem .65rem; white-space: nowrap; }
+  .yr__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+  .yr__num { font-size: 1.9rem; line-height: 1; font-weight: 400; letter-spacing: -.04em; color: var(--green); }
+  .yr__per { font-size: .86rem; color: var(--muted); }
+  .yr__eq { margin-left: auto; font-size: .86rem; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+  .yr__note { font-size: .84rem; line-height: 1.45; color: var(--muted); }
   .sum__list { list-style: none; display: grid; gap: .65rem; font-size: .93rem; }
   .sum__list li { display: grid; grid-template-columns: 1rem 1fr; gap: .55rem; color: var(--ink); }
   .sum__list li::before { content: '✦'; color: var(--brand-gold); font-size: .8em; margin-top: .22em; }
