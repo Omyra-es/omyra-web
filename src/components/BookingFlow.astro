@@ -1,5 +1,5 @@
 ---
-// Móvil que recorre en bucle los pasos reales de la reserva en la página de Luna.
+// Móvil que recorre en bucle los pasos reales de la reserva en la página de ejemplo de Lúa Studio.
 import { Image } from 'astro:assets';
 import reservaPaso1 from '../assets/luna/reserva-paso1.jpg';
 import reservaProf from '../assets/luna/reserva-3-profesional.jpg';
@@ -8,7 +8,7 @@ import reservaOk from '../assets/luna/reserva-7-confirmada.jpg';
 interface Props { plain?: boolean }
 const { plain = false } = Astro.props;
 ---
-<div class:list={['bk', { 'bk--plain': plain }]} aria-label="Así reserva un cliente en la página de Luna Studio: servicio, profesional, fecha y hora, y reserva confirmada">
+<div class:list={['bk', { 'bk--plain': plain }]} aria-label="Así reserva un cliente en la página de Lúa Studio: servicio, profesional, fecha y hora, y reserva confirmada">
   <span class="bk__band" aria-hidden="true"></span>
   <ol class="bk__rail" role="list" aria-hidden="true">
     <li style="--i:0"><i>1</i>Servicio</li>
@@ -23,7 +23,7 @@ const { plain = false } = Astro.props;
       ))}
     </div>
   </div>
-  <div class="bk__toast" aria-hidden="true"><span>+</span><b>Nueva reserva online</b><small>Lifting de pestañas · lun 16 nov · 18:00</small></div>
+  <div class="bk__toast" aria-hidden="true"><span>+</span><b>Nueva reserva online</b><small>Corte y peinado · jue 17 dic · 11:00</small></div>
 </div>
 <style>
   /* Reservas: un móvil que recorre los pasos en bucle */
