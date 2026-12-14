@@ -65,4 +65,7 @@ const { plain = false } = Astro.props;
   .bk--plain .bk__rail li i { transition: none; }
   .bk--plain .bk__toast { top: -.5rem; right: -1rem; }
   @media (max-width: 900px) { .bk--plain { margin-top: 1.5rem; padding-top: 6.6rem; } .bk--plain .bk__toast { right: auto; top: 0; } }
+  /* En móvil los pasos van en fila: el paso activo sube un poco en vez de desplazarse a la derecha (antes tapaba al siguiente) */
+  @keyframes bk-rail-plain-m { 0%, 24% { background: var(--lime); color: var(--deep); transform: translateY(-4px); } 26%, 100% { background: rgb(247 245 241 / .08); color: var(--cream-l); transform: none; } }
+  @media (max-width: 900px) { .bk--plain .bk__rail li { animation-name: bk-rail-plain-m; } }
 </style>

@@ -34,5 +34,5 @@ export const photos = {
   cejas: { label: 'Cejas', alt: 'Diseño y laminado de cejas', img: cejas, pos: '50% 40%' },
   microblading: { label: 'Cejas', alt: 'Profesional diseñando unas cejas para microblading', img: microblading, pos: '45% 40%' },
   labios: { label: 'Estética', alt: 'Labios con acabado natural tras un tratamiento estético', img: labios, pos: '50% 50%' },
-  unas: { label: 'Uñas', alt: 'Manos con manicura de diseño', img: unas },
+  unas: { label: 'Uñas', alt: 'Manicura navideña con diseño de bastón de caramelo', img: unas, pos: '50% 35%' },
 } satisfies Record<string, Photo>;
