@@ -1,5 +1,296 @@
 ---
-// Dirección corta para la bio (Instagram): redirige con su etiqueta y conserva lo que traiga (p. ej. fbclid).
-import Redirect from '../components/Redirect.astro';
+// Página puente para la bio de Instagram y TikTok (omyra.es/ig). /tt redirige aquí con utm_source=tiktok.
+// Tres caminos: probar la demo como clienta, la calculadora de esta página o escribir por WhatsApp. No es un alta directa.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { site, hubspot } from '../content/site';
+import { pricing } from '../content/pricing';
+
+// Página de reservas de ejemplo (Lúa Studio) en la demo: no crea citas reales.
+const demoUrl = 'https://demo.omyra.es/reservar/lua-studio';
+const waText = 'Hola, tengo un salón de uñas/pestañas y quiero ver Omyra para mi negocio.';
+const waUrl = `${site.contact.whatsappHref}?text=${encodeURIComponent(waText)}`;
+const price = `${pricing.amount} ${pricing.currency} ${pricing.tax}`;
+
+// Marketplace de referencia (precio que nos han dado): 34,99 € + IVA la primera profesional y 8 € + IVA cada una más, sin comisiones.
+const cfg = {
+  omyra: pricing.amountNumber,
+  mkFirst: 34.99,
+  mkExtra: 8,
+  hs: hubspot.portalId && hubspot.formId ? `${hubspot.endpoint}/${hubspot.portalId}/${hubspot.formId}` : null,
+};
 ---
-<Redirect to="/empieza" title="Omyra · Empieza" label="Abriendo el alta…" params={{ utm_source: 'ig', utm_medium: 'social', utm_content: 'bio_empieza' }} />
+<Base
+  title="Omyra | Agenda online para manicuristas y lashistas"
+  description={`Tus clientas reservan solas con tu marca. Sin marketplace, sin comisiones y con equipo ilimitado por ${pricing.amount} €/mes + IVA.`}
+  bare
+>
+  <script is:inline>
+    // Origen por defecto: la bio de Instagram (antes de que la web guarde el origen de la visita).
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (!q.has('utm_source')) {
+          q.set('utm_source', 'instagram'); q.set('utm_medium', 'social'); q.set('utm_content', 'bio');
+          history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <main id="contenido" class="ig">
+    <section class="ig-hero">
+      <div class="ig-wrap">
+        <a href="/" class="ig-logo" aria-label="Omyra, ir a la web"><Logo width={104} /></a>
+        <h1>Agenda online para <span>manicuristas y lashistas</span></h1>
+        <p class="ig-sub">Tus clientas reservan solas desde tu Instagram, con tu marca. Sin marketplace, sin comisiones y sin pagar por cada profesional. <b>{price}/mes, sin permanencia.</b></p>
+
+        <div class="ig-ctas">
+          <div>
+            <a class="ig-btn ig-btn--lime" href={demoUrl} target="_blank" rel="noopener" data-ev="ClicDemoClienta">Probar la demo como clienta <span aria-hidden="true">→</span></a>
+            <p class="ig-note">Es una demo: no se crea ninguna cita real.</p>
+          </div>
+          <a class="ig-btn ig-btn--cream" href="#calculadora" data-ev="ClicCalculadora" data-open>Calculadora gratuita: ¿cuántas clientas necesitas?</a>
+          <a class="ig-btn ig-btn--ghost" href={waUrl} target="_blank" rel="noopener" data-ev="ClicWhatsApp">Quiero Omyra para mi salón <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <p class="ig-trust">Sin permanencia · Configuración asistida · Puedes convivir unas semanas con tu sistema actual · VERI*FACTU incluido</p>
+      </div>
+    </section>
+
+    <section class="ig-calc" id="calculadora" aria-labelledby="calc-t">
+      <div class="ig-wrap">
+        <p class="ig-eyebrow">Calculadora gratuita</p>
+        <h2 id="calc-t">¿Cuántas clientas necesitas?</h2>
+        <p class="ig-lead">Descubre cuántas clientas necesitas al mes para ganar lo que quieres con tu salón, y cuánto te cuesta tu agenda según tu equipo.</p>
+
+        <form class="ig-form" id="calc" novalidate>
+          <label>¿Cuánto quieres ganar al mes con tu salón? (€)<input name="goal" type="number" inputmode="decimal" min="1" step="any" placeholder="1500" required /></label>
+          <label>Ticket medio por clienta (€)<input name="ticket" type="number" inputmode="decimal" min="1" step="any" placeholder="25" required /></label>
+          <div class="ig-row">
+            <label>Días que abres al mes<input name="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="22" required /></label>
+            <label>¿Cuántas profesionales sois?<input name="team" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required /></label>
+          </div>
+          <label>Gastos fijos mensuales aproximados (€, opcional)<input name="fixed" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /></label>
+          <p class="ig-err" id="calc-err" role="alert"></p>
+          <button class="ig-btn ig-btn--lime" type="submit">Calcular</button>
+        </form>
+
+        <div class="ig-res" id="res" hidden aria-live="polite">
+          <div class="ig-big">
+            <p><b id="r-month">–</b><span>clientas al mes</span></p>
+            <p><b id="r-day">–</b><span>clientas al día</span></p>
+          </div>
+
+          <div id="gate">
+            <p class="ig-gate-t">¿Quieres el detalle completo y guardarlo?</p>
+            <p class="ig-gate-s">Ingreso que necesitas por día de apertura, comparativa del coste de tu agenda según tu equipo y el resumen para guardarlo. Te enviamos un solo mensaje con tu resultado y una invitación a una demo de 15 minutos. Nada de spam.</p>
+            <form class="ig-form" id="lead" novalidate data-hs={cfg.hs ?? ''}>
+              <fieldset class="ig-switch">
+                <legend class="sr-only">¿Dónde te lo enviamos?</legend>
+                <label><input type="radio" name="via" value="phone" checked /> WhatsApp</label>
+                <label><input type="radio" name="via" value="email" /> Correo</label>
+              </fieldset>
+              <label id="l-phone">Tu WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" /></label>
+              <label id="l-email" hidden>Tu correo<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@salon.es" /></label>
+              <label class="ig-check"><input name="ok" type="checkbox" /> <span>He leído la <a href="/privacidad" target="_blank">política de privacidad</a> y acepto que Omyra me envíe mi resultado y una invitación a una demo.</span></label>
+              <p class="ig-err" id="lead-err" role="alert"></p>
+              <button class="ig-btn ig-btn--lime" type="submit">Ver el detalle completo</button>
+              <p class="ig-rgpd">Responsable: Omyra (titular identificado en el <a href="/aviso-legal">aviso legal</a>). Finalidad: enviarte tu resultado y una invitación a una demo. Base jurídica: tu consentimiento. Destinatarios: HubSpot, nuestra herramienta de contactos (centro de datos en la UE). Derechos: acceso, rectificación, supresión y otros, en {site.contact.email}.</p>
+            </form>
+          </div>
+
+          <div id="detail" hidden>
+            <div class="ig-card">
+              <p class="ig-k">Ingreso necesario por día de apertura</p>
+              <p class="ig-v" id="r-perday">–</p>
+              <p class="ig-k2" id="r-need">–</p>
+            </div>
+            <div class="ig-card">
+              <p class="ig-k">Coste de tu agenda al mes · <span id="r-team">–</span></p>
+              <table class="ig-tab">
+                <tr><th scope="row">Omyra <small>equipo ilimitado</small></th><td id="r-om">–</td></tr>
+                <tr><th scope="row">Marketplace de referencia <small>34,99 € la primera profesional + 8 € cada una más, sin contar comisiones</small></th><td id="r-mk">–</td></tr>
+              </table>
+              <p class="ig-k2">Precios sin IVA.</p>
+            </div>
+            <p class="ig-close" id="r-close"></p>
+            <div class="ig-ctas">
+              <a class="ig-btn ig-btn--lime" href={waUrl} target="_blank" rel="noopener" data-ev="ClicWhatsApp">Quiero Omyra para mi salón <span aria-hidden="true">↗</span></a>
+              <a class="ig-btn ig-btn--ghost-d" href={demoUrl} target="_blank" rel="noopener" data-ev="ClicDemoClienta">Probar la demo como clienta <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ig-foot">
+      <a href="/">omyra.es</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <a href="/aviso-legal">Aviso legal</a>
+    </footer>
+  </main>
+  <script type="application/json" id="ig-cfg" set:html={JSON.stringify(cfg)} />
+</Base>
+
+<script>
+  import { track, utm } from '../scripts/track';
+  const cfg = JSON.parse(document.getElementById('ig-cfg')!.textContent || '{}');
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const eur = (n: number, d = 2) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+  const num = (n: number, d = 1) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: d }).format(n);
+  // Origen: el de la dirección actual (bio de Instagram o TikTok) y, si no trae, el guardado al entrar en la web.
+  const here = new URLSearchParams(location.search);
+  const src = () => {
+    const u = utm();
+    return { ...u, utm_source: here.get('utm_source') || u.utm_source, utm_content: here.get('utm_content') || u.utm_content, page: 'ig' };
+  };
+
+  // Botones medidos
+  document.querySelectorAll<HTMLElement>('[data-ev]').forEach((a) => a.addEventListener('click', () => track(a.dataset.ev!, src())));
+  document.querySelector('[data-open]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    $('calculadora').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => ($('calc').querySelector('input') as HTMLInputElement).focus({ preventScroll: true }), 450);
+  });
+
+  // Calculadora
+  let last: Record<string, number> | null = null;
+  let counted = false;
+  $('calc').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target as HTMLFormElement);
+    const v = (k: string) => Number(String(f.get(k) ?? '').replace(',', '.'));
+    const goal = v('goal'), ticket = v('ticket'), days = Math.round(v('days')), team = Math.round(v('team')), fixed = v('fixed') || 0;
+    const err = $('calc-err');
+    if (!(goal > 0)) return (err.textContent = 'Escribe cuánto quieres ganar al mes.');
+    if (!(ticket > 0)) return (err.textContent = 'Escribe tu ticket medio por clienta.');
+    if (!(days >= 1 && days <= 31)) return (err.textContent = 'Los días de apertura van de 1 a 31.');
+    if (!(team >= 1)) return (err.textContent = 'Indica cuántas profesionales sois (al menos 1).');
+    if (fixed < 0) return (err.textContent = 'Los gastos fijos no pueden ser negativos.');
+    err.textContent = '';
+
+    const need = goal + fixed;
+    const month = Math.ceil(need / ticket);
+    const day = month / days;
+    const perDay = need / days;
+    const mk = cfg.mkFirst + cfg.mkExtra * (team - 1);
+    last = { goal, ticket, days, team, fixed, need, month, day, perDay, mk };
+
+    $('r-month').textContent = num(month, 0);
+    $('r-day').textContent = num(day, 1);
+    $('r-perday').textContent = eur(perDay);
+    $('r-need').textContent = `Para facturar ${eur(need, 0)} al mes${fixed ? ` (${eur(goal, 0)} de objetivo + ${eur(fixed, 0)} de gastos fijos)` : ''} en ${days} días.`;
+    $('r-team').textContent = team === 1 ? '1 profesional' : `${team} profesionales`;
+    $('r-om').textContent = eur(cfg.omyra);
+    $('r-mk').textContent = eur(mk);
+    $('r-close').textContent = `Con ticket de ${eur(ticket, ticket % 1 ? 2 : 0)} necesitas ${num(day, 1)} clientas al día. ¿Tu agenda te ayuda a llenarlas o te cobra por cada clienta que ya era tuya?`;
+    $('res').hidden = false;
+    $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!counted) { counted = true; track('UsoCalculadora', { ...src(), clientas_mes: month, equipo: team }); }
+  });
+
+  // Captura de contacto para el detalle
+  const lead = $<HTMLFormElement>('lead');
+  lead.addEventListener('change', () => {
+    const email = (lead.elements.namedItem('via') as RadioNodeList).value === 'email';
+    $('l-email').hidden = !email; $('l-phone').hidden = email;
+  });
+  lead.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('lead-err');
+    const f = new FormData(lead);
+    const email = f.get('via') === 'email';
+    const val = String(f.get(email ? 'email' : 'phone') ?? '').trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) return (err.textContent = 'Escribe un correo válido, por ejemplo nombre@salon.es.');
+    if (!email && val.replace(/\D/g, '').length < 9) return (err.textContent = 'Escribe un número de WhatsApp válido.');
+    if (!f.get('ok')) return (err.textContent = 'Necesitamos tu consentimiento para enviarte el resultado.');
+    err.textContent = '';
+    const btn = lead.querySelector('button') as HTMLButtonElement;
+    btn.disabled = true; btn.textContent = 'Un momento…';
+
+    const r = last!;
+    const summary = `Calculadora omyra.es/ig · objetivo ${eur(r.goal, 0)}/mes · ticket ${eur(r.ticket)} · ${r.days} días · ${r.team} profesional(es) · gastos fijos ${eur(r.fixed, 0)} → ${r.month} clientas/mes (${num(r.day)} al día), ${eur(r.perDay)} por día. Origen: ${src().utm_source || 'desconocido'}. Prefiere ${email ? 'correo' : 'WhatsApp'}.`;
+    let ok = false;
+    if (lead.dataset.hs) {
+      try {
+        const fields = [{ name: email ? 'email' : 'phone', value: val }, { name: 'message', value: summary }];
+        const res = await fetch(lead.dataset.hs, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title }, legalConsentOptions: { consent: { consentToProcess: true, text: 'Acepto que Omyra me envíe mi resultado y una invitación a una demo.' } } }),
+        });
+        ok = res.ok;
+      } catch { ok = false; }
+    }
+    if (ok) track('Lead', { ...src(), via: email ? 'email' : 'whatsapp', origen: 'calculadora_ig' });
+    // El detalle se muestra igualmente: no castigamos a la visita si falla el envío.
+    $('gate').hidden = true;
+    $('detail').hidden = false;
+    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .ig { min-height: 100vh; background: var(--cream-l); color: var(--ink); }
+  .ig-wrap { width: min(560px, 100% - 2.5rem); margin-inline: auto; }
+  .ig-hero { background: radial-gradient(120% 80% at 80% 0%, var(--green-2), var(--green) 55%, var(--deep)); color: var(--cream-l); padding: 1.1rem 0 1.6rem; }
+  .ig-logo { display: inline-block; margin-bottom: 1.1rem; }
+  h1 { font-size: clamp(1.95rem, 1.3rem + 3.4vw, 2.9rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; margin: 0; }
+  h1 span { color: var(--lime); }
+  .ig-sub { margin: .75rem 0 0; font-size: 1rem; line-height: 1.42; color: var(--on-dark); }
+  .ig-sub b { color: var(--cream-l); font-weight: 600; }
+  .ig-ctas { display: grid; gap: .6rem; margin-top: 1.1rem; }
+  .ig-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 56px; padding: .8rem 1.2rem; border-radius: 999px; font: 600 1.02rem/1.2 var(--font); text-align: center; text-decoration: none; border: 0; cursor: pointer; width: 100%; transition: transform .15s var(--ease), filter .15s; }
+  .ig-btn:active { transform: scale(.98); }
+  .ig-btn:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+  .ig-btn--lime { background: var(--lime); color: var(--deep); }
+  .ig-btn--cream { background: var(--cream-l); color: var(--green); }
+  .ig-btn--ghost { background: transparent; color: var(--cream-l); box-shadow: inset 0 0 0 1.5px rgb(247 245 241 / .45); }
+  .ig-btn--ghost-d { background: transparent; color: var(--green); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .ig-btn:disabled { filter: grayscale(.6); cursor: wait; }
+  .ig-note { margin: .35rem 0 0; font-size: .8rem; text-align: center; color: var(--on-dark); }
+  .ig-trust { margin: 1rem 0 0; font: 500 .78rem/1.5 var(--mono); letter-spacing: .01em; color: var(--on-dark); text-align: center; }
+
+  .ig-calc { padding: 2.4rem 0 2rem; scroll-margin-top: .5rem; }
+  .ig-eyebrow { margin: 0; font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  h2 { margin: .35rem 0 0; font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem); line-height: 1.05; letter-spacing: -0.03em; }
+  .ig-lead { margin: .6rem 0 1.2rem; color: var(--muted); line-height: 1.45; }
+  .ig-form { display: grid; gap: .8rem; }
+  .ig-form label { display: grid; gap: .35rem; font-size: .92rem; font-weight: 500; }
+  .ig-form label[hidden] { display: none; }
+  .ig-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; align-items: end; }
+  .ig-form input[type=number], .ig-form input[type=tel], .ig-form input[type=email] { width: 100%; min-height: 52px; padding: .7rem .9rem; border-radius: var(--r-sm); border: 1.5px solid var(--line); background: var(--white); font: 500 1.05rem var(--font); color: var(--ink); }
+  .ig-form input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgb(15 61 46 / .12); }
+  .ig-err { margin: 0; min-height: 0; color: #A3361F; font-size: .9rem; }
+  .ig-err:empty { display: none; }
+
+  .ig-res { margin-top: 1.6rem; display: grid; gap: 1rem; scroll-margin-top: .5rem; }
+  .ig-big { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .ig-big p { margin: 0; background: var(--green); color: var(--cream-l); border-radius: 18px; padding: 1rem; display: grid; }
+  .ig-big b { font-size: 2.3rem; line-height: 1; letter-spacing: -0.03em; color: var(--lime); }
+  .ig-big span { margin-top: .3rem; font-size: .9rem; color: var(--on-dark); }
+  #gate { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem; }
+  .ig-gate-t { margin: 0; font-weight: 700; font-size: 1.1rem; }
+  .ig-gate-s { margin: .35rem 0 .9rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+  .ig-switch { border: 0; padding: 0; margin: 0; display: flex; gap: .5rem; }
+  .ig-switch label { display: flex; align-items: center; gap: .4rem; padding: .55rem .9rem; border-radius: 999px; border: 1.5px solid var(--line); cursor: pointer; }
+  .ig-switch label:has(input:checked) { border-color: var(--green); background: rgb(15 61 46 / .06); }
+  .ig-form .ig-check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; font-size: .86rem; line-height: 1.4; }
+  .ig-check input { width: 20px; height: 20px; margin-top: .1rem; flex: none; accent-color: var(--green); }
+  .ig-rgpd { margin: 0; font-size: .72rem; line-height: 1.45; color: var(--muted); }
+  .ig-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem; }
+  #detail { display: grid; gap: 1rem; }
+  #detail[hidden] { display: none; }
+  .ig-k { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 500; }
+  .ig-v { margin: .2rem 0 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--green); }
+  .ig-k2 { margin: .35rem 0 0; font-size: .82rem; color: var(--muted); }
+  .ig-tab { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+  .ig-tab th, .ig-tab td { padding: .6rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .ig-tab th { font-weight: 600; }
+  .ig-tab th small { display: block; font-weight: 400; font-size: .76rem; color: var(--muted); margin-top: .15rem; }
+  .ig-tab td { text-align: right; font-weight: 700; font-size: 1.15rem; white-space: nowrap; padding-left: .8rem; }
+  .ig-tab tr:first-child td { color: var(--green); }
+  .ig-close { margin: 0; font-size: 1.1rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+  .ig-foot { padding: 1.4rem 1rem 2rem; text-align: center; font-size: .82rem; color: var(--muted); }
+  .ig-foot a { color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .ig-btn { transition: none; } }
+</style>
