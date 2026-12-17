@@ -22,7 +22,7 @@ const cfg = {
 ---
 <Base
   title="Omyra | Agenda online para manicuristas y lashistas"
-  description={`Tus clientas reservan solas con tu marca. Sin marketplace, sin comisiones y con equipo ilimitado por ${pricing.amount} €/mes + IVA.`}
+  description={`Tus clientas reservan solas con tu marca. Sin comisiones y con equipo ilimitado por ${pricing.amount} €/mes + IVA.`}
   bare
 >
   <script is:inline>
@@ -43,7 +43,7 @@ const cfg = {
       <div class="ig-wrap">
         <a href="/" class="ig-logo" aria-label="Omyra, ir a la web"><Logo width={104} /></a>
         <h1>Agenda online para <span>manicuristas y lashistas</span></h1>
-        <p class="ig-sub">Tus clientas reservan solas desde tu Instagram, con tu marca. Sin marketplace, sin comisiones y sin pagar por cada profesional. <b>{price}/mes, sin permanencia.</b></p>
+        <p class="ig-sub">Tus clientas reservan solas con tu propio enlace, en tu página y con tu marca. Sin comisiones y sin perseguir mensajes por WhatsApp. <b>{price}/mes, sin permanencia.</b></p>
 
         <div class="ig-ctas">
           <div>
@@ -51,10 +51,13 @@ const cfg = {
             <p class="ig-note">Es una demo: no se crea ninguna cita real.</p>
           </div>
           <a class="ig-btn ig-btn--cream" href="#calculadora" data-ev="ClicCalculadora" data-open>Calculadora gratuita: ¿cuántas clientas necesitas?</a>
-          <a class="ig-btn ig-btn--ghost" href={waUrl} target="_blank" rel="noopener" data-ev="ClicWhatsApp">Quiero Omyra para mi salón <span aria-hidden="true">↗</span></a>
+          <div>
+            <a class="ig-btn ig-btn--ghost" href={waUrl} target="_blank" rel="noopener" data-ev="ClicWhatsApp">Quiero Omyra para mi salón <span aria-hidden="true">↗</span></a>
+            <p class="ig-note">Te respondemos por WhatsApp, sin compromiso.</p>
+          </div>
         </div>
 
-        <p class="ig-trust">Sin permanencia · Configuración asistida · Puedes convivir unas semanas con tu sistema actual · VERI*FACTU incluido</p>
+        <p class="ig-trust">Sin permanencia · Te ayudamos a dejarla lista · Empieza a tu ritmo, sin cambiar de golpe · VERI*FACTU incluido para facturar sin complicaciones</p>
       </div>
     </section>
 
@@ -62,7 +65,7 @@ const cfg = {
       <div class="ig-wrap">
         <p class="ig-eyebrow">Calculadora gratuita</p>
         <h2 id="calc-t">¿Cuántas clientas necesitas?</h2>
-        <p class="ig-lead">Descubre cuántas clientas necesitas al mes para ganar lo que quieres con tu salón, y cuánto te cuesta tu agenda según tu equipo.</p>
+        <p class="ig-lead">Calcula cuántas clientas necesitas al mes para ganar lo que quieres con tu salón, y compara lo que pagas hoy por tu agenda. Sin registro para ver el resultado.</p>
 
         <form class="ig-form" id="calc" novalidate>
           <label>¿Cuánto quieres ganar al mes con tu salón? (€)<input name="goal" type="number" inputmode="decimal" min="1" step="any" placeholder="1500" required /></label>
@@ -83,7 +86,7 @@ const cfg = {
           </div>
 
           <div id="gate">
-            <p class="ig-gate-t">¿Quieres el detalle completo y guardarlo?</p>
+            <p class="ig-gate-t">¿Te enviamos tu resultado completo?</p>
             <p class="ig-gate-s">Ingreso que necesitas por día de apertura, comparativa del coste de tu agenda según tu equipo y el resumen para guardarlo. Te enviamos un solo mensaje con tu resultado y una invitación a una demo de 15 minutos. Nada de spam.</p>
             <form class="ig-form" id="lead" novalidate data-hs={cfg.hs ?? ''}>
               <fieldset class="ig-switch">
